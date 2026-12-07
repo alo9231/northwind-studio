@@ -1,0 +1,7 @@
+export default defineNuxtConfig({
+  compatibilityDate: '2024-11-01',
+  modules: ['@pinia/nuxt'],
+  css: ['~/assets/css/main.css'],
+  typescript: { strict: true },
+  app: { head: { title: 'Northwind Studio', htmlAttrs: { lang: 'ko' }, meta: [{ name: 'viewport', content: 'width=device-width, initial-scale=1' }] } },
+})
