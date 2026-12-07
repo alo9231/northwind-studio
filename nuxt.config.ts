@@ -1,4 +1,5 @@
 export default defineNuxtConfig({
+  ssr: false,
   future: {
     compatibilityVersion: 4,
   },
@@ -8,3 +9,4 @@ export default defineNuxtConfig({
   typescript: { strict: true },
   app: { head: { title: 'Northwind Studio', htmlAttrs: { lang: 'ko' }, meta: [{ name: 'viewport', content: 'width=device-width, initial-scale=1' }] } },
 })
+ 
