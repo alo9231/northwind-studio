@@ -14,8 +14,8 @@ const content: Record<string, { title: string; list: string[] }> = {
   <div class="container section">
     <AppTabs v-model="tab" :tabs="tabs">
       <template v-for="t in tabs" :key="t.id" #[t.id]>
-        <h2>{{ content[t.id].title }}</h2>
-        <ul class="check"><li v-for="l in content[t.id].list" :key="l">{{ l }}</li></ul>
+        <h2>{{ content[t.id]?.title }}</h2>
+        <ul class="check"><li v-for="l in content[t.id]?.list" :key="l">{{ l }}</li></ul>
       </template>
     </AppTabs>
   </div>

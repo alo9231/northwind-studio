@@ -7,9 +7,11 @@ function onKey(e: KeyboardEvent, i: number) {
   const n = props.tabs.length
   const next = e.key === 'ArrowRight' ? (i + 1) % n : e.key === 'ArrowLeft' ? (i - 1 + n) % n : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : -1
   if (next < 0) return
+  const tab = props.tabs[next]
+  if (!tab) return
   e.preventDefault()
-  active.value = props.tabs[next].id
-  nextTick(() => document.getElementById(`${uid}-tab-${props.tabs[next].id}`)?.focus())
+  active.value = tab.id
+  nextTick(() => document.getElementById(`${uid}-tab-${tab.id}`)?.focus())
 }
 </script>
 

@@ -5,7 +5,7 @@ const cats: Category[] = ['공지', '뉴스', '이벤트']
 
 const posts: Post[] = titles.map((title, i) => ({
   id: titles.length - i,
-  category: cats[i % 3],
+  category: cats[i % cats.length]!,
   title,
   date: `2026-12-${String(Math.max(1, 28 - i)).padStart(2, '0')}`,
   body: [

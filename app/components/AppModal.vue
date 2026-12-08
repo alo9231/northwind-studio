@@ -23,8 +23,8 @@ function onKeydown(e: KeyboardEvent) {
   if (e.key === 'Escape') return void (open.value = false)
   if (e.key !== 'Tab' || !dialog.value) return
   const els = [...dialog.value.querySelectorAll<HTMLElement>(FOCUSABLE)]
-  if (!els.length) return
   const first = els[0], last = els[els.length - 1]
+  if (!first || !last) return
   if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus() }
   else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus() }
 }
